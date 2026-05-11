@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Features from './Features.astro';
+import Footer from './Footer.astro';
+import FloatingButton from './FloatingButton.astro';
+
+interface Props {
+    lang: string;
+}
+
+const { lang } = Astro.props;
+---
+
+<Layout title="DreamBar - Lightweight macOS Menu Bar Monitor" lang={lang}>
+    <Header lang={lang} />
+    <main class="min-h-screen flex flex-col pt-16">
+        <Hero lang={lang} />
+        <Features lang={lang} />
+    </main>
+    <Footer lang={lang} />
+    <FloatingButton lang={lang} />
+</Layout>

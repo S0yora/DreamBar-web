@@ -1,0 +1,61 @@
+---
+import { useTranslations, languages } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle';
+import LanguagePicker from './LanguagePicker';
+
+interface Props {
+    lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang as any);
+---
+
+<header
+    class="fixed top-0 left-0 right-0 z-50 px-12 py-4 flex items-center justify-between bg-white/50 dark:bg-black/50 backdrop-blur-md transition-colors duration-300"
+>
+    <div class="flex items-center gap-2">
+        <svg
+            class="w-8 h-8 text-black dark:text-white"
+            viewBox="0 0 187 210"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="DreamBar Logo"
+            role="img"
+        >
+            <path
+                d="M37.4931 88.709C35.837 89.0577 34.2394 89.4304 32.7041 89.8262C24.8105 91.861 19.2778 94.3184 15.9394 96.6416C14.0361 97.9662 13.3177 98.8889 13.0674 99.3066C13.1142 99.4208 13.1881 99.5779 13.3027 99.7812C13.8052 100.673 14.9197 102.112 17.1172 103.944C22.5157 108.446 32.0612 113.351 45.3691 117.534C58.4581 121.648 74.3537 124.802 91.7383 126.314C94.8843 126.588 97.9886 126.799 101.043 126.952V139.966C97.6081 139.802 94.123 139.571 90.5986 139.265C54.74 136.146 24.2249 126.313 9.47459 114.495L8.78416 113.931C2.751 108.9 -0.425397 103.527 0.0458824 98.1699C0.964055 87.7374 15.5201 79.6339 37.4931 75.458V88.709ZM77.8418 72.3682C83.8596 72.4646 90.0662 72.7801 96.4004 73.3311C148.014 77.8202 188.556 96.2196 186.954 114.427L186.909 114.852C185.485 126.308 167.516 134.895 141.392 138.455V125.329C146.058 124.639 150.379 123.779 154.296 122.77C162.19 120.735 167.721 118.276 171.06 115.953C172.957 114.633 173.676 113.713 173.929 113.293C173.753 112.835 173.205 111.804 171.568 110.178C168.687 107.314 163.668 103.938 156.25 100.571C141.526 93.8893 119.999 88.4329 95.2607 86.2812C89.2852 85.7615 83.4606 85.4654 77.8418 85.3701V72.3682Z"
+                fill="#315BE7"></path>
+            <path
+                d="M120.712 103.81C124.302 103.81 127.212 106.72 127.212 110.31V184.562L160.036 152.305C162.597 149.789 166.712 149.824 169.228 152.385C171.744 154.945 171.708 159.06 169.148 161.576L125.269 204.698L120.766 209.123L116.211 204.751L72.3324 162.633C69.7427 160.147 69.6584 156.032 72.1439 153.442C74.6297 150.853 78.7444 150.768 81.3343 153.254L114.212 184.812V110.31C114.212 106.72 117.123 103.81 120.712 103.81ZM62.6732 4.37207L106.552 46.4902C109.142 48.9761 109.226 53.0908 106.741 55.6807C104.255 58.2704 100.14 58.3549 97.5501 55.8691L64.6722 24.3115V98.8135C64.6722 102.403 61.7618 105.313 58.1722 105.313C54.5826 105.313 51.6722 102.403 51.6722 98.8135V24.5615L18.848 56.8184C16.2876 59.3344 12.1727 59.2986 9.65658 56.7383C7.14081 54.1779 7.17653 50.063 9.73665 47.5469L53.6156 4.4248L58.1185 0L62.6732 4.37207Z"
+                fill="currentColor"></path>
+        </svg>
+        <span class="text-xl font-bold tracking-tight">DreamBar</span>
+    </div>
+
+    <nav
+        class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600 dark:text-gray-300"
+    >
+        <a href="#features" class="hover:text-black dark:hover:text-white transition-colors"
+            >{t('nav.features')}</a
+        >
+        <a
+            href="https://github.com/S0yora/DreamBar"
+            target="_blank"
+            class="hover:text-black dark:hover:text-white transition-colors">{t('nav.github')}</a
+        >
+    </nav>
+
+    <div class="flex items-center gap-6">
+        <ThemeToggle client:load />
+        <LanguagePicker client:load currentLang={lang} languages={languages} />
+
+        <a
+            href="https://github.com/S0yora/DreamBar"
+            target="_blank"
+            class="text-black dark:text-white hover:opacity-80 transition-all hidden sm:block"
+        >
+            <img src={`${import.meta.env.BASE_URL}assets/github-light.svg`} alt="GitHub" class="w-5 h-5 dark:invert" />
+        </a>
+    </div>
+</header>

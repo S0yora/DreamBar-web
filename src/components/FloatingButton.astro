@@ -1,0 +1,73 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+    lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang as any);
+---
+
+<div
+    id="floating-dl"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-500 ease-out"
+>
+    <a
+        href="https://github.com/S0yora/DreamBar/releases"
+        target="_blank"
+        class="flex items-center gap-4 bg-[#1C1C1E] dark:bg-[#1C1C1E] border border-white/10 text-white rounded-full pl-5 pr-1.5 py-1.5 shadow-2xl hover:-translate-y-[2px] hover:shadow-blue-500/20 transition-all duration-300"
+    >
+        <span class="font-medium tracking-wide text-[15px]">{t('hero.download')}</span>
+        <div
+            class="bg-[#3B82F6] hover:bg-[#2563EB] transition-colors rounded-full p-2 flex items-center justify-center text-white"
+        >
+            <ArrowUpRight class="w-4 h-4" />
+        </div>
+    </a>
+</div>
+
+<script>
+    const hero = document.getElementById('hero');
+    const footer = document.querySelector('footer');
+    const floatingBtn = document.getElementById('floating-dl');
+
+    if (floatingBtn) {
+        let isHeroVisible = true;
+        let isFooterVisible = false;
+
+        const updateButtonVisibility = () => {
+            if (!isHeroVisible && !isFooterVisible) {
+                // Show button
+                floatingBtn.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            } else {
+                // Hide button
+                floatingBtn.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }
+        };
+
+        const heroObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    isHeroVisible = entry.isIntersecting;
+                });
+                updateButtonVisibility();
+            },
+            { threshold: 0.1 },
+        );
+
+        const footerObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    isFooterVisible = entry.isIntersecting;
+                });
+                updateButtonVisibility();
+            },
+            { threshold: 0.1 },
+        );
+
+        if (hero) heroObserver.observe(hero);
+        if (footer) footerObserver.observe(footer);
+    }
+</script>

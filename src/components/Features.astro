@@ -1,0 +1,120 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { useTranslations } from '../i18n/ui';
+import networkSrc from '../assets/screenshots/network-sections.png';
+import systemSrc from '../assets/screenshots/system-sections.png';
+import settingsSrc from '../assets/screenshots/settings-menu.png';
+
+interface Props {
+    lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang as any);
+---
+
+<section id="features" class="py-20 px-6 max-w-7xl mx-auto flex flex-col gap-32">
+    <!-- Feature 1 -->
+    <div class="flex flex-col lg:flex-row items-center gap-16 fade-in-up">
+        <div class="flex-1 space-y-6">
+            <div class="text-sm font-semibold tracking-wider text-gray-500 uppercase">
+                {t('features.network.tag')}
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tight">
+                {t('features.network.title')}
+            </h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
+                {t('features.network.desc')}
+            </p>
+            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                <li class="flex items-center gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></div>
+                    {t('features.network.1')}
+                </li>
+                <li class="flex items-center gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></div>
+                    {t('features.network.2')}
+                </li>
+                <li class="flex items-center gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></div>
+                    {t('features.network.3')}
+                </li>
+            </ul>
+        </div>
+        <div class="flex-1 w-full">
+            <div
+                class="aspect-auto bg-gray-100 dark:bg-gray-900/50 rounded-2xl border border-black/5 dark:border-white/10 flex items-center justify-center text-gray-500 overflow-hidden shadow-2xl"
+            >
+                <img src={networkSrc.src} alt="Network Menu" class="w-full h-auto object-cover" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="flex flex-col lg:flex-row-reverse items-center gap-16 fade-in-up">
+        <div class="flex-1 space-y-6">
+            <div class="text-sm font-semibold tracking-wider text-gray-500 uppercase">
+                {t('features.system.tag')}
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tight">
+                {t('features.system.title')}
+            </h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
+                {t('features.system.desc')}
+            </p>
+            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                <li class="flex items-center gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></div>
+                    {t('features.system.1')}
+                </li>
+                <li class="flex items-center gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></div>
+                    {t('features.system.2')}
+                </li>
+            </ul>
+        </div>
+        <div class="flex-1 w-full">
+            <div
+                class="aspect-auto bg-gray-100 dark:bg-gray-900/50 rounded-2xl border border-black/5 dark:border-white/10 flex items-center justify-center text-gray-500 overflow-hidden shadow-2xl"
+            >
+                <img
+                    src={systemSrc.src}
+                    alt="System Monitoring"
+                    class="w-full h-auto object-cover"
+                />
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="flex flex-col lg:flex-row items-center gap-16 fade-in-up">
+        <div class="flex-1 space-y-6">
+            <div class="text-sm font-semibold tracking-wider text-gray-500 uppercase">
+                {t('features.appearance.tag')}
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tight">
+                {t('features.appearance.title')}
+            </h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
+                {t('features.appearance.desc')}
+            </p>
+            <div class="pt-4">
+                <a
+                    href="https://github.com/S0yora/DreamBar"
+                    target="_blank"
+                    class="inline-flex items-center gap-2 bg-black/5 dark:bg-white/10 text-black dark:text-white px-5 py-2.5 rounded-full font-medium hover:bg-black/10 dark:hover:bg-white/20 hover:-translate-y-[1px] transition-all duration-200"
+                >
+                    {t('features.appearance.link')}
+                    <ArrowUpRight class="w-4 h-4" />
+                </a>
+            </div>
+        </div>
+        <div class="flex-1 w-full">
+            <div
+                class="aspect-auto bg-gray-100 dark:bg-gray-900/50 rounded-2xl border border-black/5 dark:border-white/10 flex items-center justify-center text-gray-500 overflow-hidden shadow-2xl"
+            >
+                <img src={settingsSrc.src} alt="Settings Menu" class="w-full h-auto object-cover" />
+            </div>
+        </div>
+    </div>
+</section>

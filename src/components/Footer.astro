@@ -1,0 +1,40 @@
+---
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+    lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang as any);
+---
+
+<footer class="border-t border-black/10 dark:border-white/10 py-12 px-6 mt-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <span class="font-bold text-black dark:text-white">DreamBar</span>
+            <span>{t('footer.rights')}</span>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm text-gray-500 dark:text-gray-400">
+            <a
+                href="https://github.com/S0yora/DreamBar"
+                target="_blank"
+                class="hover:text-black dark:hover:text-white hover:-translate-y-[1px] transition-all"
+                >GitHub</a
+            >
+            <a
+                href="https://github.com/S0yora/DreamBar/releases"
+                target="_blank"
+                class="hover:text-black dark:hover:text-white hover:-translate-y-[1px] transition-all"
+                >Releases</a
+            >
+            <a
+                href="https://github.com/S0yora/DreamBar/blob/main/LICENSE"
+                target="_blank"
+                class="hover:text-black dark:hover:text-white hover:-translate-y-[1px] transition-all"
+                >License</a
+            >
+        </div>
+    </div>
+</footer>

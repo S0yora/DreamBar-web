@@ -1,0 +1,50 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { useTranslations } from '../i18n/ui';
+import heroVideoSrc from '../assets/videos/hero.mp4';
+
+interface Props {
+    lang: string;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang as any);
+---
+
+<section id="hero" class="pt-40 pb-20 px-6 flex flex-col items-center text-center fade-in-up">
+    <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-6">{t('hero.title')}</h1>
+    <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-2xl mb-10">
+        {t('hero.subtitle')}
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center gap-4 mb-20">
+        <a
+            href="https://github.com/S0yora/DreamBar/releases"
+            target="_blank"
+            class="flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-full font-medium hover:-translate-y-[1px] hover:shadow-lg transition-all duration-200"
+        >
+            {t('hero.download')}
+            <ArrowUpRight class="w-4 h-4" />
+        </a>
+        <a
+            href="https://github.com/S0yora/DreamBar"
+            target="_blank"
+            class="flex items-center gap-2 bg-transparent text-black dark:text-white px-6 py-3 rounded-full font-medium border border-black/20 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 hover:-translate-y-[1px] transition-all duration-200"
+        >
+            {t('hero.source')}
+        </a>
+    </div>
+
+    <div
+        class="w-full max-w-5xl aspect-video bg-gradient-to-b from-gray-200/50 to-gray-100/50 dark:from-gray-800/40 dark:to-black/20 rounded-2xl border border-black/10 dark:border-white/10 relative overflow-hidden fade-in-up"
+    >
+        <video
+            class="absolute inset-0 w-full object-cover"
+            src={heroVideoSrc}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"></video>
+    </div>
+</section>
